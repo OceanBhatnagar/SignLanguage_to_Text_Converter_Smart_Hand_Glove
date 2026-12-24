@@ -1,0 +1,23 @@
+# Operating System & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Arduino / ESP32 Build Artifacts
+build/
+*.bin
+*.elf
+*.map
+*.hex
+*.d
+*.o
+
+# Local Secrets & Environment Overrides
+.env
+.env.*
+secrets.h
+firebase_config.js
