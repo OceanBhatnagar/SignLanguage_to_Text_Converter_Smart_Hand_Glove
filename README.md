@@ -11,7 +11,7 @@
 ![Frontend](https://img.shields.io/badge/Dashboard-HTML%20%2F%20CSS%20%2F%20JS-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
 
-[Overview](#overview) • [Gallery](#hardware--dashboard-gallery) • [Architecture](#system-architecture) • [Hardware & Pinout](#hardware--pinout) • [Gesture Mapping](#gesture-mapping) • [Setup & Usage](#setup--usage) • [Docs](docs/ARCHITECTURE.md)
+[Overview](#overview) • [Gallery](#hardware--dashboard-gallery) • [Architecture](#system-architecture) • [Hardware & Pinout](#hardware--pinout) • [Gesture Mapping](#gesture-mapping) • [Setup & Usage](#setup--usage) • [Docs](#reference-architecture)
 
 </div>
 
@@ -69,43 +69,12 @@ The **Sign Language to Text Converter Smart Hand Glove** translates finger flex 
 
 ## System Architecture
 
-```mermaid
-flowchart LR
-    subgraph Glove["Wearable Glove Hardware"]
-        F14["4x Flex Sensors (Index to Little)"]
-        MPU["MPU6050 IMU (I2C)"]
-    end
+<p align="center">
+  <img src="docs/images/architecture_roadmap.png" alt="System Architecture & Engineering Stack" width="100%" />
+</p>
 
-    subgraph ESP32["ESP32 Firmware (Glove.ino)"]
-        AVG["10-Sample Moving Average"]
-        ACC["Read Acceleration (m/s^2)"]
-        DET["Threshold Change Detector"]
-        CLS["Gesture & Motion Classifier"]
-        SYNC["Firebase ESP Client"]
-    end
 
-    subgraph Firebase["Firebase Realtime Database"]
-        RT_S["sensor/flex1..4 & acceleration_x..z"]
-        RT_G["gesture/text & latest_char"]
-    end
-
-    subgraph Dashboard["Web Monitor (index.html)"]
-        UI_T["Recognized Text & Latest Char Flash"]
-        UI_B["Normalized Sensor Progress Bars"]
-        UI_C["Clear Text Control"]
-    end
-
-    F14 --> AVG --> DET
-    MPU --> ACC --> DET
-    DET --> CLS --> SYNC
-    AVG --> SYNC
-    ACC --> SYNC
-    SYNC --> RT_S --> UI_B
-    SYNC --> RT_G --> UI_T
-    UI_C -->|"Reset gesture/text"| RT_G
-```
-
-For full details on the `100 ms` loop timing, anonymous authentication flow, and RTDB schema, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+For full details on the `100 ms` loop timing, anonymous authentication flow, and RTDB schema, see [docs/ARCHITECTURE.md](#reference-architecture).
 
 ---
 
@@ -133,7 +102,7 @@ Each finger is classified as **bent** when its 10-sample averaged ADC reading ex
 | Flex 4 (`GPIO 32`) | `2150` | `2220` | `70` | `> 2185` |
 
 > [!TIP]
-> Flex sensor baseline values shift with resistor tolerances and glove fit. See [docs/HARDWARE_AND_CALIBRATION.md](docs/HARDWARE_AND_CALIBRATION.md) for the step-by-step Serial Monitor calibration workflow.
+> Flex sensor baseline values shift with resistor tolerances and glove fit. See [docs/HARDWARE_AND_CALIBRATION.md](#reference-hardware-and-calibration) for the step-by-step Serial Monitor calibration workflow.
 
 ---
 
@@ -241,3 +210,208 @@ SignLanguage_to_Text_Converter_Smart_Hand_Glove/
 Built by **Ocean Bhatnagar** · Licensed under the [MIT License](LICENSE)
 
 </div>
+
+
+<a id="reference-architecture"></a>
+<details>
+<summary>Engineering reference — Architecture</summary>
+
+# System Architecture & Data Flow
+
+This document details the end-to-end software architecture of the **Sign Language to Text Converter Smart Hand Glove**, spanning the ESP32 firmware ([`Firmware/Glove.ino`](Firmware/Glove.ino)), Firebase Realtime Database, and the live web monitor ([`index.html`](index.html)).
+
+---
+
+## End-to-End Pipeline
+
+
+- 4x Flex Sensors (GPIO 34, 35, 33, 32) → 10-Sample Moving Average → Change Detection (1000 ms Cooldown)
+- MPU6050 IMU (I2C) → Accelerometer Read (m/s^2) → Change Detection (1000 ms Cooldown)
+- Change Detection (1000 ms Cooldown) → Gesture Interpreter → Firebase ESP Client (Anonymous Auth)
+- 10-Sample Moving Average → Firebase ESP Client (Anonymous Auth)
+- Accelerometer Read (m/s^2) → Firebase ESP Client (Anonymous Auth)
+- Firebase ESP Client (Anonymous Auth) → /sensor/* (flex1..4, acceleration_x..z)
+- Firebase ESP Client (Anonymous Auth) → /gesture/* (text, latest_char)
+- /sensor/* (flex1..4, acceleration_x..z) → Sensor Bars & Readouts
+- /gesture/* (text, latest_char) → Recognized Text & Flash Card
+- Firebase Realtime Database → .info/connected Listener
+- Clear Text Button → "set ''"  /gesture/* (text, latest_char)
+
+
+
+---
+
+## Firmware Execution Lifecycle
+
+[`Firmware/Glove.ino`](Firmware/Glove.ino) runs a non-blocking `millis()`-timed main loop at `sampleInterval = 100` ms (`10 Hz`):
+
+1. **Initialization (`setup`)**:
+   - Opens serial debug output at `115200` baud.
+   - Initializes the `Adafruit_MPU6050` sensor over `Wire` (I2C) and sets the accelerometer range (`±8G`), gyroscope range (`±500°/s`), and DLPF bandwidth (`5 Hz`).
+   - Connects to Wi-Fi (`WiFi.begin(...)`) with auto-reconnect enabled (`Firebase.reconnectWiFi(true)`).
+   - Performs anonymous authentication via `Firebase.signUp(&config, &auth, "", "")` with `tokenStatusCallback`, then starts `Firebase.begin(&config, &auth)`.
+
+2. **Sensor Acquisition (`loop`)**:
+   - `readFlexSensors()` stores the previous readings in `lastFlexValues[4]`, averages 10 consecutive `analogRead()` samples (`1 ms` apart) per channel into `flexValues[4]`, and prints raw ADC and constrained bend percentages (`0–100%`) to Serial.
+   - `readAccelerometer()` stores `lastAccelX/Y/Z` and reads `a.acceleration.x/y/z` (in `m/s²`) from `mpu.getEvent(&a, &g, &temp)`.
+
+3. **Gesture Detection & Debounce (`detectGesture`)**:
+   - Flags `flexChanged = true` if any channel satisfies `abs(flexValues[i] - lastFlexValues[i]) > FLEX_THRESHOLD` (`40` ADC counts).
+   - Flags `accelChanged = true` if any axis changes by more than `ACCEL_THRESHOLD` (`2.0 m/s²`).
+   - When `(flexChanged || accelChanged)` and `millis() - lastGestureTime > gestureTimeout` (`1000 ms`), sets `newGestureDetected = true` and `gestureProcessed = false`.
+
+4. **Gesture Interpretation (`interpretGesture`)**:
+   - Evaluates `isFingerBent(i)` against the 50% midpoint of each finger's calibrated range.
+   - Evaluates orientation flags from acceleration (`palmDown`, `palmUp`, `palmForward`).
+   - Matches finger patterns first, then motion-based editing commands (Space, Backspace, Clear), appending matched words/characters to `recognizedText` and `currentCharacter`.
+
+5. **Cloud Synchronization (`updateFirebase`)**:
+   - Runs when `Firebase.ready() && signupOK` and either `> 2000 ms` has elapsed since the last upload or `currentCharacter != ""` (immediate push on new gesture).
+
+---
+
+## Firebase Realtime Database Schema
+
+The firmware writes to and the web dashboard subscribes to the following JSON tree:
+
+```json
+{
+  "sensor": {
+    "flex1": 2175,
+    "flex2": 1808,
+    "flex3": 1961,
+    "flex4": 2077,
+    "acceleration_x": -4.13479,
+    "acceleration_y": -0.01437,
+    "acceleration_z": 7.69257
+  },
+  "gesture": {
+    "text": "Hello Yes ",
+    "latest_char": "Yes "
+  }
+}
+```
+
+| Path | Type | Producer | Consumer | Update Trigger |
+| :--- | :--- | :--- | :--- | :--- |
+| `sensor/flex1` – `sensor/flex4` | `int` | ESP32 | Web Dashboard | Every 2 s or on new gesture |
+| `sensor/acceleration_x` / `y` / `z` | `float` | ESP32 | Web Dashboard | Every 2 s or on new gesture |
+| `gesture/text` | `string` | ESP32 / Web (`Clear Text`) | Web Dashboard | When `recognizedText != ""` (or cleared to `""` by user) |
+| `gesture/latest_char` | `string` | ESP32 | Web Dashboard | Immediately when a new gesture is detected, then cleared locally |
+
+---
+
+## Web Dashboard Behavior (`index.html`)
+
+- **SDK**: Firebase JS SDK `9.22.2` (`firebase-app-compat.min.js` and `firebase-database-compat.min.js`).
+- **Connection Indicator**: Subscribes to `.info/connected` to toggle between `"Connected to Firebase"` and `"Disconnected from Firebase"`.
+- **Progress Bar Normalization**:
+  - Flex sensors normalize raw 12-bit ADC values across `[0, 4095]` into `0–100%` bar widths.
+  - Acceleration values normalize across `[-10, +10] m/s²` into `0–100%` bar widths and display `toFixed(2)` numerical readouts.
+- **Latest Character Visual Feedback**: Whenever `gesture/latest_char` changes from `previousChar`, the UI updates `#latest-char` and applies `.char-flash` for `500 ms`.
+- **Remote Clear Action**: Clicking **Clear Text** prompts for confirmation and executes `database.ref('gesture/text').set("")`.
+
+
+</details>
+
+
+<a id="reference-hardware-and-calibration"></a>
+<details>
+<summary>Engineering reference — Hardware And Calibration</summary>
+
+# Hardware Wiring & Sensor Calibration
+
+This guide documents the physical hardware mapping, MPU6050 configuration, and calibration parameters defined in [`Firmware/Glove.ino`](Firmware/Glove.ino).
+
+---
+
+## Bill of Materials
+
+| Component | Qty | Role in System |
+| :--- | :---: | :--- |
+| **ESP32 Dev Board** | 1 | Dual-core MCU with 12-bit SAR ADC and integrated Wi-Fi |
+| **Flex Sensors** | 4 | Variable resistors mounted on Index, Middle, Ring, and Little fingers |
+| **MPU6050 6-Axis IMU** | 1 | 3-axis accelerometer + 3-axis gyroscope over I2C for hand orientation & motion |
+| **Breadboard & Jumper Wires** | — | Sensor signal routing and voltage-divider prototyping on the glove |
+| **Wearable Glove** | 1 | Mechanical mount for the 4 flex sensors, breadboard, and ESP32 |
+
+---
+
+## ESP32 Pinout & Sensor Mapping
+
+### Flex Sensors (12-bit ADC1 Inputs)
+
+All four flex channels are assigned to **ADC1** GPIOs (`34, 35, 33, 32`), which remain available while Wi-Fi is active (unlike ADC2 on the ESP32).
+
+| Array Index | Firmware Variable | Finger | ESP32 GPIO | ADC Channel |
+| :---: | :--- | :--- | :---: | :--- |
+| `0` | `flexPins[0]` / `flex1` | Index | `GPIO 34` | ADC1_CH6 (Input-only) |
+| `1` | `flexPins[1]` / `flex2` | Middle | `GPIO 35` | ADC1_CH7 (Input-only) |
+| `2` | `flexPins[2]` / `flex3` | Ring | `GPIO 33` | ADC1_CH5 |
+| `3` | `flexPins[3]` / `flex4` | Little | `GPIO 32` | ADC1_CH4 |
+
+### MPU6050 IMU (I2C)
+
+The firmware calls `mpu.begin()` using the default ESP32 `Wire` I2C bus:
+
+| MPU6050 Pin | ESP32 Default I2C Pin | Notes |
+| :--- | :--- | :--- |
+| `VCC` | `3V3` / `VIN` | Power supply matching module regulator |
+| `GND` | `GND` | Common ground reference |
+| `SDA` | `GPIO 21` (default `Wire` SDA) | I2C data line |
+| `SCL` | `GPIO 22` (default `Wire` SCL) | I2C clock line |
+
+### MPU6050 Register Configuration
+
+Configured in `setup()` via the `Adafruit_MPU6050` library:
+
+| Setting | Firmware Enum | Effective Value |
+| :--- | :--- | :--- |
+| Accelerometer Range | `MPU6050_RANGE_8_G` | `±8 g` |
+| Gyroscope Range | `MPU6050_RANGE_500_DEG` | `±500 °/s` |
+| Filter Bandwidth | `MPU6050_BAND_5_HZ` | `5 Hz` DLPF |
+
+---
+
+## Flex Sensor Calibration & Filtering
+
+### Moving Average Filter
+
+Each `readFlexSensors()` call averages `10` consecutive ADC reads separated by `1 ms` per channel (`~40 ms` total across 4 sensors) to suppress ADC noise before gesture evaluation.
+
+### Hardcoded Calibration Table
+
+From `FLEX_MIN`, `FLEX_MAX`, and `FLEX_RANGE` in [`Firmware/Glove.ino`](Firmware/Glove.ino):
+
+| Sensor | Unbent (`FLEX_MIN`) | Bent (`FLEX_MAX`) | Span (`FLEX_RANGE`) | Bent Decision Threshold (`MIN + 0.5 * RANGE`) |
+| :--- | :---: | :---: | :---: | :---: |
+| Flex 1 (Index) | `2080` | `2180` | `100` | `> 2130` |
+| Flex 2 (Middle) | `1920` | `1980` | `60` | `> 1950` |
+| Flex 3 (Ring) | `2220` | `2280` | `60` | `> 2250` |
+| Flex 4 (Little) | `2150` | `2220` | `70` | `> 2185` |
+
+### Recalibrating for a New Glove or Divider Resistor
+
+Because flex sensor baseline resistance varies by sensor batch and voltage-divider resistor value:
+
+1. Flash [`Firmware/Glove.ino`](Firmware/Glove.ino) and open the Arduino Serial Monitor at **`115200` baud**.
+2. Hold your hand flat (all fingers straight) and record the printed `Sensor 1`–`Sensor 4` ADC values as `FLEX_MIN[4]`.
+3. Bend each finger fully and record the peak ADC readings as `FLEX_MAX[4]`.
+4. Update `FLEX_MIN`, `FLEX_MAX`, and `FLEX_RANGE` (`FLEX_MAX[i] - FLEX_MIN[i]`) at the top of `Firmware/Glove.ino`.
+5. Tune `FLEX_THRESHOLD` (currently `40` ADC counts) and `ACCEL_THRESHOLD` (currently `2.0 m/s²`) if gestures trigger prematurely or fail to register.
+
+---
+
+## IMU Orientation & Motion Thresholds
+
+In `interpretGesture()`, the firmware derives orientation flags from linear acceleration (`m/s²`):
+
+| Condition Variable | Formula | Purpose |
+| :--- | :--- | :--- |
+| `palmDown` | `accelZ < -5.0` | Combined with `abs(accelX) > 5.0` for **Backspace** |
+| `palmUp` | `accelZ > 5.0` | Computed orientation state |
+| `palmForward` | `abs(accelY) > 7.0` | Combined with `abs(accelY) > 6.0` for **Space** |
+| Shake Gesture | `abs(accelX) > 8.0 && abs(accelY) > 8.0` | Clears `recognizedText` |
+
+
+</details>
