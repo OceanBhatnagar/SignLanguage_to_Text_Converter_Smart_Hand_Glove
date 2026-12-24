@@ -1,436 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1920" viewBox="0 0 1480 1920">
-<defs>
-  <pattern id="hatch" width="16" height="16" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-    <line x1="0" y1="0" x2="0" y2="16" stroke="#BCE0EC" stroke-width="5" stroke-opacity="0.45"/>
-  </pattern>
-  <clipPath id="midBandClip">
-    <rect x="44" y="698" width="1392" height="712" rx="18"/>
-  </clipPath>
-  <linearGradient id="softBg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#FFFFFF"/>
-    <stop offset="100%" stop-color="#FAFBFD"/>
-  </linearGradient>
-</defs>
-
-<rect width="1480" height="1920" fill="url(#softBg)"/>
-<text x="46" y="66" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="39.0" font-weight="800" fill="#0F172A" letter-spacing="-0.4">Smart Hand Glove: Sign-to-Text</text>
-<text x="1434" y="62" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.0" font-weight="600" fill="#475569">System Architecture &amp; Engineering Stack</text>
-
-<rect x="46" y="90" width="30" height="17" rx="4" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="84" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Implemented / Core</text>
-<rect x="218" y="90" width="30" height="17" rx="4" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="256" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Supporting / Configured</text>
-<rect x="428" y="90" width="30" height="17" rx="4" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="466" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Planned / Roadmap</text>
-<circle cx="617" cy="98.5" r="8.5" fill="none" stroke="#64748B" stroke-width="1.4"/>
-<text x="617" y="103" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">i</text>
-<text x="633" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#475569">Every implemented item maps directly to verified source files, configs &amp; schematics in this repo</text>
-<rect x="44" y="130" width="1392" height="552" rx="18" fill="#EFF6F9" stroke="#0891A5" stroke-width="3.2"/>
-<text x="72" y="406" text-anchor="middle" transform="rotate(-90 72 406)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#0B7285">SOFTWARE</text>
-<text x="108.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Languages &amp; Stack</text>
-<rect x="108.0" y="191.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="190.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="164.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Arduino C++</text>
-<rect x="228.0" y="191.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="228.0" y="190.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="284.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">HTML5 / CSS3</text>
-<rect x="108.0" y="237.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="236.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="164.0" y="256.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Vanilla JS</text>
-<rect x="228.0" y="237.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="228.0" y="236.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="284.0" y="256.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Firebase RTDB</text>
-<rect x="108" y="290" width="232" height="106" rx="10" fill="rgba(255,255,255,0.72)" stroke="#94A3B8" stroke-width="1.2"/>
-<text x="224" y="316" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0B7285">TARGET PLATFORM</text>
-<text x="224" y="338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ESP32 Dev Board</text>
-<text x="224" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">10 Hz Loop · 12-bit ADC1</text>
-<text x="224" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Wi-Fi + Firebase Web UI</text>
-<text x="370.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Firmware Patterns</text>
-<rect x="370.0" y="191.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="190.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">100 ms millis() Loop</text>
-<rect x="370.0" y="236.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="235.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="255.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">10-Sample Moving Avg</text>
-<rect x="370.0" y="281.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="280.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="295.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Delta Change Detector</text>
-<text x="490.0" y="310.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(40 ADC / 2.0 m/s²)</text>
-<rect x="370.0" y="332.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="331.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="346.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">1000 ms Debounce</text>
-<text x="490.0" y="361.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(gestureTimeout)</text>
-<rect x="370.0" y="383.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="382.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="397.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Static + Motion</text>
-<text x="490.0" y="412.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Gesture Classifier</text>
-<text x="640.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Build &amp; Cloud Sync</text>
-<rect x="640.0" y="191.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="190.0" width="240.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="760.0" y="205.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Arduino IDE + ESP32</text>
-<text x="760.0" y="220.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Board Package</text>
-<rect x="640.0" y="242.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="241.0" width="240.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="760.0" y="256.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Firebase_ESP_Client</text>
-<text x="760.0" y="271.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(Mobizt)</text>
-<rect x="640.0" y="293.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="292.0" width="240.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="760.0" y="307.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Anonymous Auth</text>
-<text x="760.0" y="322.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(Firebase.signUp)</text>
-<rect x="640.0" y="344.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="343.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="760.0" y="358.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">2 s Idle + Immediate</text>
-<text x="760.0" y="373.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Gesture RTDB Push</text>
-<rect x="640.0" y="395.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="394.0" width="240.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="760.0" y="409.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Serial Monitor</text>
-<text x="760.0" y="424.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(115200 baud)</text>
-<text x="910.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Web Monitor UI</text>
-<rect x="910.0" y="191.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="190.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="205.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">index.html Static App</text>
-<text x="1030.0" y="220.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(GitHub Pages Ready)</text>
-<rect x="910.0" y="242.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="241.0" width="240.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1030.0" y="256.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Firebase JS SDK 9.22.2</text>
-<text x="1030.0" y="271.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(compat)</text>
-<rect x="910.0" y="293.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="292.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="307.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Live Text &amp; 500 ms</text>
-<text x="1030.0" y="322.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">latest_char Flash</text>
-<rect x="910.0" y="344.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="343.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="358.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Normalized Sensor</text>
-<text x="1030.0" y="373.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Progress Bars</text>
-<rect x="910.0" y="395.8" width="240.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="394.0" width="240.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="409.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Remote Clear Text</text>
-<text x="1030.0" y="424.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Control</text>
-<text x="1182.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#475569" style="letter-spacing:0.8px;">FUTURE SOFTWARE</text>
-<rect x="1182.0" y="191.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="190.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="205.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">secrets.h &amp; untracked</text>
-<text x="1294.0" y="220.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">firebase_config.js</text>
-<rect x="1182.0" y="243.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="242.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="257.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Startup Auto-Calibration</text>
-<text x="1294.0" y="272.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">(FLEX_MIN / FLEX_MAX)</text>
-<rect x="1182.0" y="295.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="294.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="309.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Dynamic ASL Letter</text>
-<text x="1294.0" y="324.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Recognition (Gyro)</text>
-<rect x="1182.0" y="347.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="346.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="361.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Web Speech API</text>
-<text x="1294.0" y="376.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Text-to-Speech</text>
-<rect x="1182.0" y="399.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="398.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="413.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">5-Finger Thumb Sensor</text>
-<text x="1294.0" y="428.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Gesture Expansion</text>
-<rect x="644" y="424" width="506" height="242" rx="14" fill="rgba(255,255,255,0.68)" stroke="#0891A5" stroke-width="1.8"/>
-<rect x="664.0" y="411.0" width="225.0" height="26" rx="13" fill="#EFF6F9" stroke="#0891A5" stroke-width="2.0"/>
-<text x="776.5" y="428.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0891A5">Runtime Flow &amp; Vocabulary</text>
-<rect x="664.0" y="453.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="452.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="778.0" y="465.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">6 Static Signs:</text>
-<text x="778.0" y="480.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Hello · Bye · Thank you</text>
-<rect x="902.0" y="453.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="902.0" y="452.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1016.0" y="465.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">6 Static Signs:</text>
-<text x="1016.0" y="480.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Yes · No · OK</text>
-<rect x="664.0" y="501.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="500.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="778.0" y="513.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Motion Edit:</text>
-<text x="778.0" y="528.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Space · Backspace · Clear</text>
-<rect x="902.0" y="501.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="902.0" y="500.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1016.0" y="513.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">50% Span Threshold</text>
-<text x="1016.0" y="528.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(isFingerBent)</text>
-<rect x="664.0" y="549.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="548.0" width="228.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="778.0" y="561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">.info/connected</text>
-<text x="778.0" y="576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Live Status Banner</text>
-<rect x="902.0" y="549.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="902.0" y="548.0" width="228.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1016.0" y="561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">ADC [0..4095] &amp; Accel</text>
-<text x="1016.0" y="576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">[-10..+10] UI Scale</text>
-<rect x="664.0" y="607.8" width="466.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="606.0" width="466.0" height="40.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="897.0" y="628.2" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#1F2937">Glove Sensors → 100 ms ESP32 Loop → Firebase RTDB → Live Web Dashboard</text>
-<rect x="44" y="698" width="1392" height="712" rx="18" fill="#FFF8E1"/>
-<rect x="44" y="698" width="1392" height="712" rx="18" fill="url(#hatch)" clip-path="url(#midBandClip)"/>
-<rect x="44" y="698" width="1392" height="712" rx="18" fill="none" stroke="#E0A520" stroke-width="3.2"/>
-<text x="72" y="1054" text-anchor="middle" transform="rotate(-90 72 1054)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="3.5" fill="#B7791F">SOFTWARE ∩ HARDWARE</text>
-<rect x="98" y="424" width="522" height="498" rx="14" fill="rgba(255,255,255,0.22)" stroke="#6B3FA0" stroke-width="2.6"/>
-<rect x="118.0" y="411.0" width="365.4" height="26" rx="13" fill="#EFF6F9" stroke="#6B3FA0" stroke-width="2.0"/>
-<text x="300.7" y="428.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#6B3FA0">ESP32 Firmware &amp; Gesture Engine (Glove.ino)</text>
-<rect x="116.0" y="453.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="452.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="464.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">readFlexSensors()</text>
-<text x="235.0" y="479.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">10 reads @ 1 ms/ch</text>
-<rect x="364.0" y="453.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="452.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="483.0" y="464.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">readAccelerometer()</text>
-<text x="483.0" y="479.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MPU6050 m/s²</text>
-<rect x="116.0" y="499.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="498.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="510.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">detectGesture()</text>
-<text x="235.0" y="525.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">1000 ms Cooldown</text>
-<rect x="364.0" y="499.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="498.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="483.0" y="510.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">interpretGesture()</text>
-<text x="483.0" y="525.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Signs + Orientation</text>
-<rect x="116.0" y="545.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="544.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="556.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">updateFirebase()</text>
-<text x="235.0" y="571.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">/sensor &amp; /gesture</text>
-<rect x="364.0" y="545.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="544.0" width="238.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="483.0" y="556.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Adafruit_MPU6050 &amp;</text>
-<text x="483.0" y="571.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Adafruit_Sensor</text>
-<rect x="116.0" y="591.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="590.0" width="238.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="235.0" y="602.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">WiFi.begin() &amp;</text>
-<text x="235.0" y="617.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">reconnectWiFi(true)</text>
-<rect x="364.0" y="591.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="590.0" width="238.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="483.0" y="602.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">tokenStatusCallback</text>
-<text x="483.0" y="617.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Auth Lifecycle</text>
-<rect x="116.0" y="637.8" width="486.0" height="32.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="636.0" width="486.0" height="32.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="359.0" y="653.5" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#1F2937">RTDB Schema: /sensor/{flex1..4, acceleration_x..z} + /gesture/{text, latest_char}</text>
-<text x="122.0" y="758.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#5B21B6">Calibration &amp; Motion Thresholds</text>
-<rect x="118.0" y="771.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="770.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="784.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 1 (Index) &gt; 2130</text>
-<text x="235.0" y="799.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">[2080..2180]</text>
-<rect x="362.0" y="771.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="770.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="784.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 2 (Middle) &gt; 1950</text>
-<text x="479.0" y="799.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">[1920..1980]</text>
-<rect x="118.0" y="819.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="818.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="832.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 3 (Ring) &gt; 2250</text>
-<text x="235.0" y="847.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">[2220..2280]</text>
-<rect x="362.0" y="819.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="818.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="832.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 4 (Little) &gt; 2185</text>
-<text x="479.0" y="847.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">[2150..2220]</text>
-<rect x="118.0" y="867.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="866.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="880.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">palmForward |Y| &gt; 7.0</text>
-<text x="235.0" y="895.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">palmDown Z &lt; -5.0</text>
-<rect x="362.0" y="867.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="866.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="880.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Shake Clear:</text>
-<text x="479.0" y="895.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">|X|&gt;8.0 &amp;&amp; |Y|&gt;8.0</text>
-<rect x="98" y="724" width="522" height="660" rx="14" fill="none" stroke="#C0392B" stroke-width="2.6"/>
-<rect x="118.0" y="711.0" width="342.0" height="26" rx="13" fill="#FFF8E1" stroke="#C0392B" stroke-width="2.0"/>
-<text x="289.0" y="728.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#C0392B">ESP32 Dev Board · Wi-Fi + 12-bit SAR ADC</text>
-<text x="122.0" y="950.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#7F1D1D">On-Chip Peripherals &amp; Pin Assignments</text>
-<rect x="118.0" y="969.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="968.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="981.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 34 (ADC1_CH6)</text>
-<text x="235.0" y="996.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 1 · Index</text>
-<rect x="362.0" y="969.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="968.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="981.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 35 (ADC1_CH7)</text>
-<text x="479.0" y="996.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 2 · Middle</text>
-<rect x="118.0" y="1017.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1016.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1029.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 33 (ADC1_CH5)</text>
-<text x="235.0" y="1044.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 3 · Ring</text>
-<rect x="362.0" y="1017.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1016.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="1029.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 32 (ADC1_CH4)</text>
-<text x="479.0" y="1044.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Flex 4 · Little</text>
-<rect x="118.0" y="1065.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1064.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1077.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 21 (Wire SDA)</text>
-<text x="235.0" y="1092.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MPU6050 Data</text>
-<rect x="362.0" y="1065.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1064.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="1077.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 22 (Wire SCL)</text>
-<text x="479.0" y="1092.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MPU6050 Clock</text>
-<rect x="118.0" y="1113.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1112.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1125.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">ADC1 Wi-Fi-Safe</text>
-<text x="235.0" y="1140.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">12-bit (0–4095)</text>
-<rect x="362.0" y="1113.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1112.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="479.0" y="1125.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Integrated Wi-Fi</text>
-<text x="479.0" y="1140.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">2.4 GHz Radio</text>
-<rect x="118.0" y="1161.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1160.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="235.0" y="1173.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">UART0 Serial Debug</text>
-<text x="235.0" y="1188.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">115200 baud</text>
-<rect x="362.0" y="1161.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1160.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="479.0" y="1173.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">3V3 / VIN &amp; GND</text>
-<text x="479.0" y="1188.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Power Rails</text>
-<rect x="644" y="724" width="510" height="660" rx="14" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="2.6"/>
-<rect x="664.0" y="711.0" width="303.0" height="26" rx="13" fill="#FFF8E1" stroke="#334155" stroke-width="2.0"/>
-<text x="815.5" y="728.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#334155">Interfaces, Protocols &amp; Data Schema</text>
-<text x="666.0" y="764.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Sensor &amp; Bus Interfaces</text>
-<rect x="664.0" y="781.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="780.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="795.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">4x Analog Voltage</text>
-<text x="776.0" y="810.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Divider (ADC1_CH4–7)</text>
-<rect x="664.0" y="833.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="832.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="847.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">I2C Bus (Wire)</text>
-<text x="776.0" y="862.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO 21/22 → MPU6050</text>
-<rect x="664.0" y="885.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="884.0" width="224.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="776.0" y="899.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MPU6050 Accel ±8G</text>
-<text x="776.0" y="914.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Gyro ±500°/s</text>
-<rect x="664.0" y="937.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="936.0" width="224.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="776.0" y="951.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MPU6050 DLPF</text>
-<text x="776.0" y="966.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">5 Hz Bandwidth</text>
-<text x="666.0" y="1094.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Calibration &amp; Filtering</text>
-<rect x="664.0" y="1111.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1110.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1125.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">10-Sample Averaging</text>
-<text x="776.0" y="1140.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">~40 ms Total Scan</text>
-<rect x="664.0" y="1163.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1162.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1177.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">FLEX_THRESHOLD = 40</text>
-<text x="776.0" y="1192.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">ACCEL_THRESHOLD = 2.0</text>
-<rect x="664.0" y="1215.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1214.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1229.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">50% Span Midpoint</text>
-<text x="776.0" y="1244.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Finger Bend Detect</text>
-<text x="914.0" y="764.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Cloud &amp; Web Protocols</text>
-<rect x="912.0" y="781.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="780.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="795.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">HTTPS / Firebase RTDB</text>
-<text x="1024.0" y="810.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Anonymous Auth</text>
-<rect x="912.0" y="833.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="832.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="847.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">/sensor/flex1..4</text>
-<text x="1024.0" y="862.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(int ADC Values)</text>
-<rect x="912.0" y="885.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="884.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="899.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">/sensor/acceleration</text>
-<text x="1024.0" y="914.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">_x, _y, _z (float m/s²)</text>
-<rect x="912.0" y="937.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="936.0" width="224.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="951.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">/gesture/text &amp;</text>
-<text x="1024.0" y="966.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">latest_char (string)</text>
-<rect x="912.0" y="989.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="988.0" width="224.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="1003.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">.info/connected &amp;</text>
-<text x="1024.0" y="1018.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Clear Text Write</text>
-<text x="914.0" y="1094.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Power &amp; Security</text>
-<rect x="912.0" y="1111.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1110.0" width="224.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="1125.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">ESP32 3V3 / VIN</text>
-<text x="1024.0" y="1140.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">&amp; Common GND</text>
-<rect x="912.0" y="1163.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1162.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1024.0" y="1177.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Rotate Committed</text>
-<text x="1024.0" y="1192.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Wi-Fi / Firebase Keys</text>
-<rect x="912.0" y="1215.8" width="224.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1214.0" width="224.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1024.0" y="1229.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Thumb Flex Channel</text>
-<text x="1024.0" y="1244.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Expansion (5th ADC)</text>
-<text x="1182.0" y="742.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#475569" style="letter-spacing:0.8px;">HARDWARE-FACING SW</text>
-<rect x="1180.0" y="763.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="762.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="779.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">analogRead()</text>
-<text x="1294.0" y="794.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">ADC1_CH4–CH7</text>
-<rect x="1180.0" y="821.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="820.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="837.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Wire I2C Init</text>
-<text x="1294.0" y="852.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">mpu.begin()</text>
-<rect x="1180.0" y="879.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="878.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="895.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">mpu.getEvent()</text>
-<text x="1294.0" y="910.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Accel/Gyro/Temp</text>
-<rect x="1180.0" y="937.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="936.0" width="228.0" height="46.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1294.0" y="953.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">5 Hz DLPF &amp;</text>
-<text x="1294.0" y="968.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">±8G / ±500°/s Init</text>
-<rect x="1180.0" y="995.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="994.0" width="228.0" height="46.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1294.0" y="1011.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Serial Monitor</text>
-<text x="1294.0" y="1026.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Calibration Logs</text>
-<rect x="1180.0" y="1053.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="1052.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="1069.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">gestureTimeout</text>
-<text x="1294.0" y="1084.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">1000 ms Cooldown</text>
-<rect x="1180" y="1294" width="228" height="84" rx="10" fill="rgba(255,255,255,0.68)" stroke="#94A3B8" stroke-width="1.2"/>
-<text x="1294" y="1318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155">SAMPLING &amp; SYNC</text>
-<text x="1294" y="1340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">10 Hz Loop · 1000 ms</text>
-<text x="1294" y="1360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">10-avg ADC · 2 s idle push</text>
-<rect x="44" y="1434" width="1392" height="226" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.0"/>
-<text x="72" y="1547" text-anchor="middle" transform="rotate(-90 72 1547)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#64748B">HARDWARE</text>
-<text x="108.0" y="1476.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Core Glove Hardware</text>
-<rect x="108.0" y="1495.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1494.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="213.0" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">ESP32 Dev Board</text>
-<text x="213.0" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(Dual-Core + Wi-Fi)</text>
-<rect x="328.0" y="1495.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="328.0" y="1494.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="433.0" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">4x Flex Sensors</text>
-<text x="433.0" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(Index to Little)</text>
-<rect x="108.0" y="1547.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1546.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="213.0" y="1561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MPU6050 6-Axis IMU</text>
-<text x="213.0" y="1576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(Accel + Gyro)</text>
-<rect x="328.0" y="1547.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="328.0" y="1546.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="433.0" y="1561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Wearable Glove</text>
-<text x="433.0" y="1576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Sensor Mount</text>
-<text x="572.0" y="1476.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Prototyping &amp; Power</text>
-<rect x="572.0" y="1495.8" width="252.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="572.0" y="1494.0" width="252.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="698.0" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Breadboard &amp; Jumper</text>
-<text x="698.0" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Wires (Dividers)</text>
-<rect x="572.0" y="1547.8" width="252.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="572.0" y="1546.0" width="252.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="698.0" y="1561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">3V3 / VIN &amp; GND</text>
-<text x="698.0" y="1576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Supply Routing</text>
-<rect x="572.0" y="1599.8" width="252.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="572.0" y="1598.0" width="252.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="698.0" y="1613.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">USB Serial Link</text>
-<text x="698.0" y="1628.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">(115200 baud Debug)</text>
-<text x="858.0" y="1476.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Hardware Roadmap</text>
-<rect x="858.0" y="1495.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="858.0" y="1494.0" width="269.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="992.5" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">5th Flex Sensor</text>
-<text x="992.5" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">(Dedicated Thumb)</text>
-<rect x="1139.0" y="1495.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1139.0" y="1494.0" width="269.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1273.5" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Custom Glove-Mounted</text>
-<text x="1273.5" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">PCB (No Breadboard)</text>
-<rect x="858.0" y="1547.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="858.0" y="1546.0" width="269.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="992.5" y="1561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">On-Glove Battery &amp;</text>
-<text x="992.5" y="1576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Power Management</text>
-<rect x="44" y="1684" width="1392" height="146" rx="18" fill="#EFFAF4" stroke="#16A366" stroke-width="3.2"/>
-<text x="72" y="1757" text-anchor="middle" transform="rotate(-90 72 1757)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="3" fill="#0F7B4B">OUTCOMES</text>
-<rect x="108.0" y="1713.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1712.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="318.0" y="1733.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Real-time 10 Hz translation of 6 static hand signs</text>
-<rect x="546.0" y="1713.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="546.0" y="1712.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="756.0" y="1733.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">IMU motion editing: Space, Backspace &amp; Clear Text</text>
-<rect x="984.0" y="1713.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="984.0" y="1712.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1194.0" y="1733.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Wi-Fi-safe ADC1 flex sensing with 10-sample filter</text>
-<rect x="108.0" y="1765.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1764.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="318.0" y="1785.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Live Firebase RTDB sync to static web dashboard</text>
-<rect x="546.0" y="1765.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="546.0" y="1764.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="756.0" y="1785.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">1000 ms debounce prevents duplicate triggers</text>
-<rect x="984.0" y="1765.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="984.0" y="1764.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1194.0" y="1785.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Documented Serial Monitor recalibration workflow</text>
-<text x="46" y="1862" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Source: github.com/OceanBhatnagar/SignLanguage_to_Text_Converter_Smart_Hand_Glove</text>
-<text x="46" y="1884" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#475569">Creator: Ocean Bhatnagar · Platform: ESP32 + Firebase RTDB + Web Dashboard</text>
-<text x="1434" y="1862" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">MIT License · © 2026 Ocean Bhatnagar</text>
-<text x="1434" y="1884" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#64748B">Generated from verified repository source &amp; docs</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="870" viewBox="0 0 1540 870">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#20252B"/></marker></defs>
+<rect x="0.0" y="0.0" width="1540.0" height="870.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="28.0" y="43.0" font-family="Georgia, Times New Roman, serif" font-size="32.0" font-weight="bold" text-anchor="start" fill="#20252B">SignLanguage to Text Converter Smart Hand Glove</text>
+<text x="28.0" y="76.0" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="start" fill="#4D5660">System architecture and interfaces</text>
+<rect x="28.0" y="119.0" width="336.0" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="196.0" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Glove sensors</text>
+<text x="41.0" y="366.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Hardware</text>
+<rect x="42.0" y="375.0" width="150.0" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="117.0" y="411.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">4 flex</text>
+<text x="117.0" y="433.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">sensors</text>
+<rect x="200.0" y="375.0" width="150.0" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="275.0" y="422.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">MPU6050 IMU</text>
+<rect x="28.0" y="636.0" width="336.0" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
+<text x="196.0" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">Wearable glove</text>
+<rect x="410.0" y="119.0" width="336.0" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="578.0" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Glove firmware</text>
+<text x="423.0" y="187.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
+<rect x="424.0" y="196.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="499.0" y="232.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Gesture</text>
+<text x="499.0" y="254.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">classifier</text>
+<rect x="582.0" y="196.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="657.0" y="232.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Motion</text>
+<text x="657.0" y="254.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">classifier</text>
+<rect x="424.0" y="286.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="499.0" y="322.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Firebase</text>
+<text x="499.0" y="344.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">client</text>
+<text x="423.0" y="411.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">System</text>
+<rect x="424.0" y="420.0" width="150.0" height="82.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="499.0" y="456.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">10-sample</text>
+<text x="499.0" y="478.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">average</text>
+<rect x="582.0" y="420.0" width="150.0" height="82.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="657.0" y="456.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Change</text>
+<text x="657.0" y="478.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">detection</text>
+<text x="423.0" y="545.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Drivers</text>
+<rect x="424.0" y="554.0" width="150.0" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="499.0" y="601.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">ADC</text>
+<rect x="582.0" y="554.0" width="150.0" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="657.0" y="600.5" font-family="Georgia, Times New Roman, serif" font-size="16.2" font-weight="normal" text-anchor="middle" fill="#20252B">I²C / MPU6050</text>
+<rect x="410.0" y="636.0" width="336.0" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
+<text x="578.0" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">ESP32</text>
+<rect x="792.0" y="119.0" width="336.0" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="960.0" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Cloud exchange</text>
+<text x="805.0" y="315.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
+<rect x="806.0" y="324.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="881.0" y="370.5" font-family="Georgia, Times New Roman, serif" font-size="16.2" font-weight="normal" text-anchor="middle" fill="#20252B">Sensor values</text>
+<rect x="964.0" y="324.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="1039.0" y="371.0" font-family="Georgia, Times New Roman, serif" font-size="17.6" font-weight="normal" text-anchor="middle" fill="#20252B">Gesture text</text>
+<text x="805.0" y="471.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">System</text>
+<rect x="806.0" y="480.0" width="308.0" height="82.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="960.0" y="527.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Firebase Realtime Database</text>
+<rect x="1174.0" y="119.0" width="336.0" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="1342.0" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Web monitor</text>
+<text x="1187.0" y="243.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
+<rect x="1188.0" y="252.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="1263.0" y="288.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Recognized</text>
+<text x="1263.0" y="310.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">text</text>
+<rect x="1346.0" y="252.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="1421.0" y="289.1" font-family="Georgia, Times New Roman, serif" font-size="16.2" font-weight="normal" text-anchor="middle" fill="#20252B">Sensor</text>
+<text x="1421.0" y="307.9" font-family="Georgia, Times New Roman, serif" font-size="16.2" font-weight="normal" text-anchor="middle" fill="#20252B">progress bars</text>
+<rect x="1188.0" y="342.0" width="150.0" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="1263.0" y="378.4" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Clear text</text>
+<text x="1263.0" y="400.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">control</text>
+<text x="1187.0" y="489.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">System</text>
+<rect x="1188.0" y="498.0" width="308.0" height="82.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="1342.0" y="545.5" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="middle" fill="#20252B">Firebase listener</text>
+<rect x="1174.0" y="636.0" width="336.0" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
+<text x="1342.0" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">Browser</text>
+<path d="M364.0 405 H410.0" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
+<circle cx="387.0" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="387.0" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">1</text>
+<path d="M746.0 405 H792.0" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
+<circle cx="769.0" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="769.0" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">2</text>
+<path d="M1128.0 405 H1174.0" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
+<circle cx="1151.0" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="1151.0" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">3</text>
+<text x="28.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="bold" text-anchor="start" fill="#20252B">Connections</text>
+<circle cx="190.0" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="190.0" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">1</text>
+<text x="209.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">Analog / I²C</text>
+<circle cx="621.3" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="621.3" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">2</text>
+<text x="640.3" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">Wi-Fi</text>
+<circle cx="1052.7" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="1052.7" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">3</text>
+<text x="1071.7" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">Realtime sync</text>
+<rect x="28.0" y="808.0" width="29.0" height="21.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="68.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">Hardware</text>
+<rect x="255.0" y="808.0" width="29.0" height="21.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="295.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">Drivers</text>
+<rect x="482.0" y="808.0" width="29.0" height="21.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="522.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">System</text>
+<rect x="709.0" y="808.0" width="29.0" height="21.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="749.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">User apps</text>
+<text x="1510.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="end" fill="#4D5660">System architecture</text>
 </svg>
